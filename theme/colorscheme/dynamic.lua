@@ -8,7 +8,6 @@ local base = {
         "#282828",
         "#383838",
         "#505050",
-        "#666666",
     },
 
     fg = {
@@ -37,7 +36,6 @@ local base = {
 
 local color = {
     bg = {
-        "",
         "",
         "",
         "",
@@ -76,7 +74,6 @@ local color = {
         fg = "",
         cursor_bg = "",
         cursor_fg = "",
-        cursor_border = "",
         selection_bg = "",
         selection_fg = "",
     },
@@ -86,7 +83,7 @@ local color = {
 color.tint = function(accent, weight)
     color.accent = accent
 
-    for i = 1, 5 do
+    for i = 1, 4 do
         color.bg[i] = tint(base.bg[i], accent, weight)
     end
 
@@ -109,7 +106,6 @@ color.tint = function(accent, weight)
 
     color.term.cursor_bg = color.fg[2]
     color.term.cursor_fg = color.bg[1]
-    color.term.cursor_border = color.fg[4]
 
     color.term.selection_fg = color.bg[2]
     color.term.selection_bg = color.fg[2]

@@ -1,5 +1,6 @@
 local awful = require("awful")
 local hotkeys_popup = require("awful.hotkeys_popup")
+local naughty = require("naughty")
 -- Enable hotkeys help widget for VIM and other apps
 -- when client with a matching name is opened:
 -- require("awful.hotkeys_popup.keys")
@@ -16,8 +17,29 @@ awful.keyboard.append_global_keybindings({
               {description = "edit awesome config file", group = "awesome"}),
     awful.key({ MODKEY, "Control", "Shift" }, "l", awesome.lock,
               {description = "lock screen", group = "awesome"}),
-    awful.key({ MODKEY, "Shift" }, "i", function() require("somewm.inspector").toggle() end,
-              {description = "open inspector", group = "awesome"}),
+    -- awful.key({ MODKEY, "Shift" }, "i", function() require("somewm.inspector").toggle() end,
+    --           {description = "open inspector", group = "awesome"}),
+    awful.key({ MODKEY, "Shift" }, "d",
+        function()
+            naughty.suspended = not naughty.suspended
+            naughty.notification {
+                title = "notifications",
+                text = naughty.suspended and "do not disturb" or "resumed",
+                timeout = 2,
+                ignore_suspend = true,
+            }
+        end,
+        {description = "toggle do-not-disturb", group = "awesome"}),
+    awful.key({ MODKEY, "Shift" }, "i",
+        function()
+            awesome.idle_inhibit = not awesome.idle_inhibit
+            naughty.notification {
+                title = "screen sleep",
+                text = awesome.idle_inhibit and "sreen caffeinated" or "screen can sleep now",
+                timeout = 2,
+            }
+        end,
+        {description = "toggle idle inhibit", group = "awesome"}),
 })
 
 -- focus related keybindings
@@ -175,7 +197,7 @@ client.connect_signal("request::default_keybindings", function()
                   {description = "close", group = "client"}),
         awful.key({ MODKEY, "Control" }, "space",  function(c) c.floating = not c.floating end,
                   {description = "toggle floating", group = "client"}),
-        awful.key({ MODKEY, "Control" }, "Return", function(c) c:swap(awful.client.getmaster()) end,
+        awful.key({ MODKEY, "Control" }, "Return", function(c) c:swap(awful.client.visible(c.screen)[1]) end,
                   {description = "move to master", group = "client"}),
         awful.key({ MODKEY,           }, "o",      function(c) c:move_to_screen() end,
                   {description = "move to screen", group = "client"}),

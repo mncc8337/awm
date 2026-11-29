@@ -57,7 +57,7 @@ end)
 
 awesome.connect_signal("battery::charge_types", function(all_charge_types, current_charge_type)
     for _, charge_type in ipairs(all_charge_types) do
-        local bg = charge_type == current_charge_type and beautiful.fg[4] or beautiful.bg[5]
+        local bg = charge_type == current_charge_type and beautiful.fg[3] or beautiful.bg[4]
         if not charge_type_to_button_map[charge_type] then
             local button = wibox.widget {
                 widget = wibox.container.background,

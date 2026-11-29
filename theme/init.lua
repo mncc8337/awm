@@ -114,9 +114,9 @@ end
 
 theme.build = function()
     theme.font_type = {
-        normal = "IBM Plex Sans",
-        mono   = "CaskaydiaCove Nerd Font Mono",
-        icon   = "CaskaydiaCove Nerd Font Propo"
+        normal = "IBM Plex Mono",
+        mono   = "Iosevka Nerd Font Mono",
+        icon   = "Symbols Nerd Font"
     }
 
     theme.icon_theme = "dynamic"
@@ -125,8 +125,8 @@ theme.build = function()
     theme.common_padding = dpi(3)
 
     -- either 0 or 6, or i will kill ya
-    theme.useless_gap = dpi(6)
-    -- theme.useless_gap = dpi(0)
+    -- theme.useless_gap = dpi(6)
+    theme.useless_gap = dpi(0)
 
     -- horizontal bar
     theme.wibar_height = dpi(30)
@@ -162,7 +162,7 @@ theme.build = function()
     theme.border_width        = dpi(4)
     theme.border_color_normal = theme.bg_normal
     theme.border_color_active = theme.accent
-    theme.border_color_marked = theme.bg[5]
+    theme.border_color_marked = theme.bg[4]
     theme.border_color_urgent = theme.accent
 
     theme.tasklist_bg_normal   = theme.bg[3]
@@ -204,6 +204,8 @@ theme.build = function()
     theme.titlebar_height = dpi(20)
     theme.titlebar_bg_focus = theme.border_color_active
     theme.titlebar_fg_focus = theme.fg_normal
+
+    theme.lockscreen_input_bg = theme.bg[1]
 
     get_icons(theme)
 end
@@ -330,7 +332,6 @@ theme.save_json_config = function()
             "%s",
             "%s",
             "%s",
-            "%s",
             "%s"
         ],
         "fg": [
@@ -375,7 +376,6 @@ theme.save_json_config = function()
         theme.bg[2],
         theme.bg[3],
         theme.bg[4],
-        theme.bg[5],
 
         theme.fg[1],
         theme.fg[2],

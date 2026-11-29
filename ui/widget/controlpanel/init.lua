@@ -53,7 +53,6 @@ end
 local panel = awful.popup {
     ontop = true,
     visible = false,
-    screen = awful.screen.focused(),
     border_width = beautiful.border_width / 2,
     border_color = beautiful.border_color_marked,
     placement = awful.placement.bottom_left,
@@ -85,6 +84,7 @@ local panel = awful.popup {
 }
 
 awesome.connect_signal("controlpanel::show", function()
+    panel.screen = awful.screen.focused()
     panel.visible = true
 end)
 
@@ -93,6 +93,7 @@ awesome.connect_signal("controlpanel::hide", function()
 end)
 
 awesome.connect_signal("controlpanel::toggle", function()
+    panel.screen = awful.screen.focused()
     panel.visible = not panel.visible
 end)
 

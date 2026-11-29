@@ -11,9 +11,12 @@ local popup_width = helper.dpi(200)
 local popups = {}
 local popup_stack = 0
 local function set_position(panel, idx)
-    panel.screen = awful.screen.focused()
-    panel.x = (panel.screen.geometry.width - popup_width) / 2
-    panel.y = idx * helper.dpi(30) + beautiful.useless_gap * 3 + beautiful.wibar_height
+    local scrn = awful.screen.focused()
+    panel.screen = scrn
+
+    local g = scrn.geometry
+    panel.x = g.x + (g.width - popup_width) / 2
+    panel.y = g.y + idx * helper.dpi(30) + beautiful.useless_gap * 3 + beautiful.wibar_height
     panel.idx = idx
 end
 local function find_new_position(panel)
@@ -51,7 +54,6 @@ local function popup_maker(
     local panel = awful.popup {
         ontop = true,
         visible = false,
-        screen = awful.screen.focused(),
         border_width = beautiful.border_width / 2,
         border_color = beautiful.border_color_marked,
         widget = {

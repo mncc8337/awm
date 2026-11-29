@@ -21,7 +21,7 @@ awful.spawn.with_shell(". ~/.autostart")
 -- colorscheme.tint("#dd716f", 0.4)
 -- colorscheme.tint("#cac7ff", 0.9)
 -- colorscheme.tint("#d1edff", 0.9)
-local colorscheme = require("theme.colorscheme.nord-light")
+local colorscheme = require("theme.colorscheme.arroz-con-dulce")
 
 local theme = require("theme")
 theme.set_colorscheme(colorscheme)
@@ -31,7 +31,7 @@ theme.save_json_config()
 -- run this after changing theme
 -- theme.build_gtk_theme()
 
-theme.wallpaper = theme.wallpaper_path .. "birbs.png"
+theme.wallpaper = theme.wallpaper_path .. "S74-24913.jpg"
 theme.wallpaper_crop = {
     top = 0,
     left = 0,
@@ -96,15 +96,6 @@ require("ui.widget.controlpanel")
 -- client.connect_signal("mouse::enter", function(c)
 --     c:activate { context = "mouse_enter", raise = false }
 -- end)
-
--- Inhibit idle while presenting / watching a long video. Combines with
--- protocol-level inhibitors (mpv, browsers); see awesome.idle_inhibited
--- for the OR'd state.
--- awful.keyboard.append_global_keybindings({ awful.key {
---     modifiers = { modkey, "Shift" }, key = "i",
---     on_press = function() awesome.idle_inhibit = not awesome.idle_inhibit end,
---     description = "toggle idle inhibit", group = "awesome",
--- } })
 
 -- store/restore geometry of floating clients
 client.connect_signal("property::floating", function(c)

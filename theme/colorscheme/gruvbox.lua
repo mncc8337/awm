@@ -4,7 +4,6 @@ return {
         "#3c3836",
         "#504945",
         "#665c54",
-        "#7c6f64",
     },
 
     fg = {
@@ -40,7 +39,6 @@ return {
         fg = "#bdae93",
         cursor_bg = "#d5c4a1",
         cursor_fg = "#282828",
-        cursor_border = "#fbf1c7",
         selection_bg = "#d5c4a1",
         selection_fg = "#3c3836",
     },
